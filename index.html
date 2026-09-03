@@ -493,6 +493,7 @@ const CFG = {
   examN     : 20,
   storeKey  : 'itq-hangul_v1',
   toolName  : 'ITQ 한글',
+  appName   : '한글',
 };
 
 /* ══════════════ 여기부터는 대개 손대지 않습니다 ══════════════ */
@@ -708,7 +709,7 @@ function renderSets(v){
   v.appendChild(el(`<div class="card">
       <span class="pill">${S.name}</span>
       <h3>${S.goal}</h3>
-      <div class="body muted">한글을 옆에 띄워 놓고, 한 단계씩 실제로 해 보면서 눌러 체크하세요.</div>
+      <div class="body muted">${CFG.appName} 을(를) 옆에 띄워 놓고, 한 단계씩 실제로 해 보면서 눌러 체크하세요.</div>
     </div>`));
   v.appendChild(el(`<div class="setnote">💡 ${S.note}</div>`));
 
