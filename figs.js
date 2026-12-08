@@ -151,7 +151,7 @@ var FIGS = (function () {
       s += t(122, 28, 'Enter 여러 번 ✗', { a: 'm', b: 1, size: 16, c: C.red });
       s += pg(20, 44, 96, 130) + pg(128, 44, 96, 130);
       s += t(28, 60, '1.', { size: 13, b: 1, halo: false }) + lines(28, 108, 76, 3, 12, 0.7);
-      for (var i = 0; i < 4; i++) s += t(30, 118 + i * 13, '↵', { size: 13, c: C.sub, halo: false });
+      for (var i = 0; i < 4; i++) s += t(30, 116 + i * 11, '↵', { size: 13, c: C.sub, halo: false });
       s += t(28, 170, '2.', { size: 13, b: 1, halo: false });
       s += t(136, 90, '3.', { size: 13, b: 1, c: C.red, halo: false }) + lines(136, 216, 104, 3, 12, 0.6);
       s += arrow(160, 60, 160, 82, { c: C.red, w: 1.6, head: 8 });
