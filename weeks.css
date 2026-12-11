@@ -1,0 +1,15 @@
+.steps { background: white; border: 1px solid #9ab5c3; padding: .85rem; margin-top: 1rem; border-radius: .4rem; }
+.steps .path { font-weight: bold; color: #114563; }
+.steps table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: .7rem 0; }
+.steps th, .steps td { border: 1px solid #9ab5c3; padding: .5rem; overflow-wrap: anywhere; word-break: keep-all; text-align: left; }
+.steps th { background: #e7eff5; }
+.week-line, .steps nav, .quick nav { display:flex; flex-wrap:wrap; gap:.35rem; }
+.quick nav a, .week-line a { font-size:.92rem; }
+.quick:target { background:#edf5fc; outline: 2px solid #2e5d88; outline-offset:3px; }
+.quick { scroll-margin-top: 6rem; }
+@media (max-width: 540px) {
+  .steps { padding:.6rem; }
+  .steps table, .steps th, .steps td { font-size:.92rem; }
+  .steps th, .steps td { padding:.3rem; }
+  .slide { padding:.7rem; }
+}

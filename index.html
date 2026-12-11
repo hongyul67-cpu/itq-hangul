@@ -1223,6 +1223,12 @@ span.gi-veil{display:inline-block}
       return { icon:'📘', title:u, desc:'슬라이드 '+list.length+'장 · '+list[0].t,
                run:{ kind:'lesson', deck:list } };
     });
+    const focus=Number(new URLSearchParams(location.search).get('study'));
+    if(Number.isInteger(focus) && focus>=1 && focus<=ALL.length){
+      const section=ALL[focus-1];
+      menu.unshift({icon:'📖',title:'이번 수업 · '+section.t,desc:section.u,
+        run:{kind:'lesson',deck:[section]}});
+    }
     menu.push({ icon:'📚', wide:true, title:'전체 이어서 ('+ALL.length+'장)',
                 desc:'시험의 짜임부터 문서작성 능력평가까지 순서대로 진행합니다.',
                 run:{ kind:'lesson', deck:ALL } });
@@ -1242,6 +1248,29 @@ span.gi-veil{display:inline-block}
       }
     });
   }
+})();
+</script>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<script>
+(function () {
+  const pick=Number(new URLSearchParams(location.search).get('study'));
+  const item=Number.isInteger(pick) && pick>0 && window.LESSON && window.LESSON[pick-1];
+  if(!item) return;
+  const notice=document.createElement('aside');
+  notice.className='card';
+  const name=document.createElement('h3');
+  name.textContent=item.u+' · '+item.t;
+  const read=document.createElement('button');
+  read.type='button';
+  read.className='btn btn-primary';
+  read.textContent='이번 수업 슬라이드 열기';
+  read.addEventListener('click',()=>document.querySelector('#openBoard').click());
+  notice.append(name,read);
+  document.querySelector('#view').before(notice);
+  const selectLearn=document.querySelector('[data-view="learn"]');
+  selectLearn.addEventListener('click',()=>notice.hidden=false);
+  document.querySelectorAll('.tab:not([data-view="learn"])').forEach(tab=>tab.addEventListener('click',()=>notice.hidden=true));
+  window.addEventListener('load',()=>notice.scrollIntoView({block:'center'}),{once:true});
 })();
 </script>
 </body>
