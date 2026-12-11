@@ -1,7 +1,36 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>요구 형식에 맞게 작업 지시문 편집하기 · ITQ 한글</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model caption{text-align:left;font-weight:700;padding:.2rem 0}.model svg{display:block;margin:auto;width:100%;max-width:640px;height:auto}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
 .handout{margin:.6rem 0;padding:.6rem .8rem;background:var(--pale);border-left:4px solid var(--blue)}.handout p{margin:.2rem 0 .5rem}@media screen{.drawing{overflow-x:auto}.drawing svg{min-width:560px}}@media screen and (min-width:640px){.model p.screen{display:none}}.raw{margin:.3rem 0;padding-left:1.8rem}.raw li{padding:0 0 0 .2rem}.raw i{color:#5b6a70}.tabs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:.8rem}.tabs2 pre,#tb{border:1px solid #a7b4b8;padding:.6rem;margin:.3rem 0;font:1rem/1.7 "굴림체","돋움체",monospace;overflow-x:auto;background:#fff}#tb p{margin:0}#tb span{display:inline-block;width:8.5em}#tabdemo.var pre,#tabdemo.var #tb{font-family:"맑은 고딕",sans-serif}.fontpick[aria-pressed=true]{background:var(--blue);color:white}
 @page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.6pt;line-height:1.25;margin:1mm 0;padding:1.2mm 2.5mm}.model svg{width:150mm}.model svg.tool{width:132mm}.model table{font-size:8.3pt}.model td,.model th{padding:.3mm 1.2mm}.tables{grid-template-columns:1fr 1fr;gap:2.5mm}.task-row{margin:1.2mm 0}.task-row p{font-size:9.4pt;margin:0;line-height:1.3}.task-row b{font-size:10.4pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
-.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}@media print{.write{height:6.2mm}.task-row{margin:.6mm 0;line-height:1.3}.model{font-size:8.5pt}.raw{line-height:1.28}}</style></head>
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}@media print{.write{height:6.2mm}.task-row{margin:.6mm 0;line-height:1.3}.model{font-size:8.5pt}.raw{line-height:1.28}}
+@media print {
+  #worksheet .model { font-size: 11pt; line-height: 1.55; padding: 3mm; margin: 4mm 0; }
+  #worksheet .model table { font-size: 10.5pt; line-height: 1.5; }
+  #worksheet .model td, #worksheet .model th { padding: 1.4mm; }
+  #worksheet .raw { line-height: 1.55; }
+  #worksheet .model .tables { gap: 5mm; }
+  #worksheet .model svg.bench { width: 90mm; }
+  #worksheet .model svg.bench text { font-size: 31px; }
+  #worksheet .model th {word-break: keep-all;}
+  #worksheet .model svg.bench text[font-size="22"][font-weight="400"] { transform: translateY(9px); }
+  #worksheet .model .bench + p { margin-top: 3mm; }
+  #worksheet .tables > div:nth-child(2) table:has(td + th) td { white-space: nowrap; }
+  #worksheet .task-row:nth-of-type(5):nth-last-child(6) .write {height: 12mm;}
+  #worksheet .model th:first-child {min-width: 25mm;}
+  #worksheet .model td {word-break: keep-all;}
+  #worksheet .task-row:nth-of-type(5)::before {content: "실습 기록  ·  앞쪽 자료와 한글 파일을 펼쳐 놓고 실제로 확인한 값을 적으세요.";display:block;border-bottom:1pt solid;padding-bottom:3mm;margin-bottom:5mm;font-size:12pt;font-weight:700}
+  #worksheet .task-row:nth-of-type(n+5):nth-last-child(2)::after {content: "파일 과제  ·  각 주의 기록을 같은 이름의 답안 칸에 옮기고 편집용 원본을 함께 보관하세요.";display:block;padding-top:4mm;font-size:10.5pt}
+  #worksheet .task-row { margin: 3mm 0; }
+  #worksheet .task-row b { display: block; font-size: 11.5pt; }
+  #worksheet .task-row p { display: block; font-size: 10.5pt; line-height: 1.4; margin-top: 1mm; }
+  #worksheet .task-row p::before { content: none; }
+  #worksheet .write { height: 9mm; }
+  .task-row:nth-of-type(4)::after {content:"짝 확인  ·  내가 쓴 문단 번호나 수치가 어느 자료에서 왔는지 동그라미로 표시하세요.";display:block;padding-top:5mm;font-size:10.5pt;}
+  .task-row:nth-of-type(5) { break-before: page; }
+  #worksheet .task-row:nth-of-type(n+5) { margin: 5.8mm 0; }
+  #worksheet .task-row:nth-of-type(n+5) .write { height: 10.5mm; }
+}
+
+</style></head>
 <body><main><header><a href="index.html">ITQ 한글 홈</a><p>ITQ 한글 · 집중 수업 1~2차시 · 학기 편성 1~8주</p><h1>요구 형식에 맞게 작업 지시문 편집하기</h1><p>현장에서 받은 글자만 있는 포장 작업지시를 요구 형식에 맞는 한글 문서로 바꿉니다. 문단, 쪽, 글자 모양, 번호, 탭을 차례로 설정하고 짝이 실제로 따라 읽을 수 있는지 확인하세요.</p><p class="screen">ITQ 한글 「배우기」에서 편집 용지와 글자·문단 모양을 먼저 보면 도움이 됩니다. 작업 자료는 수업용 가상 자료입니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#tabdemo">공백과 탭 비교</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
 <section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>지시문은 제목 · 준비물 · 순서로 나눈다</h3><p>작업지시문은 <b>무슨 일인지(제목), 무엇이 필요한지(준비물), 어떤 차례인지(순서)</b>가 따로 보여야 합니다. 부분이 바뀌는 곳에서 Enter를 눌러 <b>새 문단</b>을 시작합니다. 저장할 때는 다시 편집할 수 있는 한글 파일로 둡니다.</p><p>시범: 「세척 작업 / 솔, 세척액 / 물기를 닦는다…」를 세 문단으로 나누니 준비물만 빨리 찾을 수 있습니다.</p><p><b>한 줄에 모두 이어 쓰면 작업자는 무엇을 놓치기 쉬울까요?</b></p></article>
 <article class="slide" hidden><small>2주 · 1차시</small><h3>줄만 바꾸기와 문단 나누기</h3><p><b>Enter</b>는 문단을 나누고 <b>Shift+Enter</b>는 같은 문단 안에서 줄만 바꿉니다. 문단 번호와 문단 모양은 문단마다 적용됩니다. 간격을 벌리려고 Enter를 여러 번 누르면 <b>빈 문단</b>이 생겨 번호와 쪽 배치가 어긋납니다.</p><p>시범: 단계 사이 빈 문단 두 개를 지우고, 대신 문단 모양의 「문단 아래」 간격을 5 pt로 정합니다.</p><p><b>화면에서 줄이 바뀐 곳이 문단 끝인지 어떻게 확인할까요?</b></p></article>
