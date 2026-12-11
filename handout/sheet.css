@@ -4,6 +4,11 @@
 .route span { padding: .4mm 1.5mm; border: 1px solid #526578; border-radius: 1mm; position: relative; }
 .route span + span::before { position: absolute; left: -4mm; content: '›'; }
 .hd .hd-ref th { width: 19%; }
+.hd .tab-pair th { width: 50%; }
+.hd .tab-pair td { line-height: 1.6; }
+.hd .tab-pair span { display: inline-block; width: 7em; border-right: 1px dotted #33465c; margin-right: 1mm; }
+.hd .hd-ref .tab-note { font-size: 9.5pt; }
+@media screen and (max-width: 620px) { .hd .hd-ref .tab-pair { min-width: 455px; } }
 .hd .hd-ref .resources th, .hd .hd-ref .resources td { padding-block: 1.9mm; }
 .hd .hd-ex th { width: 33.33%; }
 .hd .hd-ex td { background-color: white; }
