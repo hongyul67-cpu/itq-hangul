@@ -1187,6 +1187,7 @@ span.gi-veil{display:inline-block}
   document.addEventListener('click', function(e){
     if(e.target.closest && e.target.closest('#openBoard')) openBoard();
   });
+  window.openItqLesson=openBoard;
   function openBoard(){
     if(!window.BoardPro || !(window.LESSON||[]).length){
       alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
@@ -1237,7 +1238,7 @@ span.gi-veil{display:inline-block}
                 run:{ kind:'blank' } });
     BoardPro.open({
       title:'📽️ ITQ 한글 · 수업 슬라이드',
-      sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+      sub:'그림을 먼저 관찰하고 설명한 뒤 같이 복습하자와 이 장의 활동지를 엽니다. 평가는 단원 끝에서 진행합니다. 화면 어디든 바로 판서됩니다.<br>요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
       menu: menu,
       /* 그림 — figs.js 에 같은 키가 있으면 그것(배우기와 같은 그림), 없으면 lesson.js 의 옛 그림.
          figq:1 인 장은 빈칸·퀴즈 정답이 되는 이름표를 ? 로 가린다 */
@@ -1273,5 +1274,6 @@ span.gi-veil{display:inline-block}
   window.addEventListener('load',()=>notice.scrollIntoView({block:'center'}),{once:true});
 })();
 </script>
+<script src="slide-materials.js"></script>
 </body>
 </html>
