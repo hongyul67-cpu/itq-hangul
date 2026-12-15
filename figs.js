@@ -72,7 +72,7 @@ var FIGS = (function () {
     } },
 
   time: { cards: ['ITQ 한글은 이렇게 생겼습니다'],
-    cap: '막대 높이 = 배점 — 시간이 모자라면 배점이 큰 쪽부터',
+    cap: '막대 높이 = 배점 — 남은 시간과 배점 비교',
     draw: function () {
       var s = t(16, 26, '문제별 배점 (합계 500점)', { b: 1, size: 17 });
       var B = [['1. 스타일', 50], ['2. 표·차트', 100], ['3. 수식', 40], ['4. 도형', 110], ['문서작성', 200]];
@@ -84,8 +84,8 @@ var FIGS = (function () {
         s += t(cx, base - h - 12, b[1] + '점', { a: 'm', b: 1, size: 15, c: i === 4 ? C.orange : C.ink });
         s += t(cx, base + 17, b[0], { a: 'm', size: 14 });
       });
-      s += t(240, 118, '시간은 가장 많이 든다', { a: 'm', size: 13, c: C.red, ans: true });
-      s += t(240, 137, '→ 맨 나중에', { a: 'm', size: 14, c: C.red, b: 1, ans: true });
+      s += t(240, 118, '두 식 합계 40점', { a: 'm', size: 13, c: C.red, ans: true });
+      s += t(240, 137, '완성 시간 비교', { a: 'm', size: 14, c: C.red, b: 1, ans: true });
       s += '<g class="fig-ans">' + arrow(240, 148, 240, 160, { c: C.red, w: 1.6, head: 8 }) + '</g>';
       return F.svg(480, 240, s);
     } },
@@ -257,7 +257,7 @@ var FIGS = (function () {
       s += box(410, 44, 12, 12, { fill: C.blue, c: C.blue, r: 0, w: 1 }) + t(428, 51, '1월', { size: 13 });
       s += box(410, 64, 12, 12, { fill: C.orange, c: C.orange, r: 0, w: 1 }) + t(428, 71, '2월', { size: 13 });
       s += t(240, 216, '블록 → [표 디자인] → 차트 만들기', { a: 'm', size: 14 });
-      s += t(240, 238, '→ 글자처럼 취급 → 종류 변경 → 축/칸 전환', { a: 'm', size: 14, ans: true });
+      s += t(240, 238, '→ 글자처럼 취급 → 종류 변경 → 줄/칸 전환', { a: 'm', size: 14, ans: true });
       return F.svg(480, 256, s);
     } },
 
@@ -294,7 +294,7 @@ var FIGS = (function () {
 
   /* ─────────── 유형 05 · 수식 ─────────── */
   eq: { cards: ['3번 문제 — 수식 입력 (40점)'],
-    cap: '수식 편집기 — 칸은 Tab 으로 옮기고, 넣기(↵)로 문서에 넣는다 (식은 예시)',
+    cap: '수식 편집기 — 칸은 Tab 으로 옮기고, [넣기]로 문서에 넣는다 (식은 예시)',
     draw: function () {
       var s = t(16, 28, '분수 · 위첨자는 칸으로 되어 있다', { b: 1, size: 16 });
       s += t(40, 110, 'y =', { size: 22, b: 1 });
@@ -312,7 +312,7 @@ var FIGS = (function () {
       s += t(412, 116, 'Tab', { size: 15, b: 1, c: C.orange, ans: true });
       s += t(384, 150, '위첨자도 Tab 으로 나온다', { a: 'm', size: 13, c: C.sub });
       /* 넣기 */
-      s += box(26, 206, 96, 34, { fill: C.blue, c: C.blue, r: 6, label: '넣기 ↵', size: 16, lc: '#fff' });
+      s += box(26, 206, 96, 34, { fill: C.blue, c: C.blue, r: 6, label: '넣기', size: 16, lc: '#fff' });
       s += t(134, 216, '누르지 않고 닫으면 문서에 안 들어간다', { size: 14, c: C.red });
       s += t(134, 236, '고칠 때 → 완성된 수식을 더블클릭', { size: 14 });
       return F.svg(480, 258, s);
